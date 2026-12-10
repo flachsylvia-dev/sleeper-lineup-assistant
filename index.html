@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Dein Sleeper Fantasy Football Lineup Assistant">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Sleeper Lineup Assistant</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">🏈</div>
+    <div><div class="eyebrow">FANTASY FOOTBALL</div><h1>Lineup Assistant</h1></div>
+    <span class="live-pill"><i></i> V1.0</span>
+  </header>
+
+  <main>
+    <section class="panel intro">
+      <div>
+        <p class="eyebrow">DEIN TEAM</p>
+        <h2 id="welcome">Sleeper verbinden</h2>
+        <p class="muted" id="statusText">Lade deinen öffentlichen Sleeper-Kader – ganz ohne Passwort.</p>
+      </div>
+      <div class="connect-row">
+        <label class="sr-only" for="username">Sleeper-Benutzername</label>
+        <input id="username" autocomplete="username" value="Azog87" placeholder="Sleeper-Benutzername">
+        <button id="loadBtn" class="primary">Verbinden</button>
+      </div>
+      <p class="tiny">Es wird nur die öffentliche Sleeper-API verwendet. Teile niemals dein Sleeper-Passwort.</p>
+    </section>
+
+    <section id="leagueSection" class="panel hidden">
+      <div class="section-head">
+        <div><p class="eyebrow">LIGA AUSWÄHLEN</p><h2>Deine NFL-Ligen</h2></div>
+        <span class="chip" id="seasonChip"></span>
+      </div>
+      <select id="leagueSelect" aria-label="Liga auswählen"></select>
+      <div class="meta-line" id="leagueMeta"></div>
+    </section>
+
+    <section id="rosterSection" class="hidden">
+      <div class="section-head">
+        <div><p class="eyebrow">LINEUP REVIEW</p><h2>Deine Aufstellung</h2></div>
+        <button id="refreshBtn" class="quiet">↻ Aktualisieren</button>
+      </div>
+      <div class="summary-grid">
+        <div class="stat-card"><span>Starter</span><strong id="starterCount">–</strong></div>
+        <div class="stat-card"><span>Bank</span><strong id="benchCount">–</strong></div>
+        <div class="stat-card"><span>Roster</span><strong id="rosterCount">–</strong></div>
+      </div>
+      <div class="panel lineup-panel">
+        <div class="section-head compact"><h3>Aktuelle Aufstellung</h3><span class="chip" id="scoringChip">Scoring</span></div>
+        <div id="currentLineup" class="player-list"></div>
+      </div>
+      <div class="panel lineup-panel">
+        <div class="section-head compact">
+          <div><p class="eyebrow">VORSCHLAG</p><h3>Optimierte Aufstellung</h3></div>
+          <span class="chip accent">Prüfen & bestätigen</span>
+        </div>
+        <p class="muted small">Der Vorschlag nutzt die Positionsregeln deiner Liga und verfügbare Sleeper-Spielerdaten. Ohne verlässliche Wochenprojektionen ist er eine vorläufige, heuristische Empfehlung – keine garantierte Punkteoptimierung.</p>
+        <div id="recommendedLineup" class="player-list"></div>
+        <div id="changes" class="changes hidden"></div>
+        <button id="confirmBtn" class="primary full" disabled>Vorschlag übernehmen</button>
+        <p class="tiny center">Die offizielle Sleeper-API ist lesend. Diese Version kann Änderungen nicht an Sleeper übertragen. Der Button erstellt deshalb eine Checkliste zum manuellen Übernehmen.</p>
+      </div>
+    </section>
+
+    <section id="emptyState" class="panel empty-state">
+      <div class="empty-icon">📋</div>
+      <h3>Bereit für deinen Lineup-Check?</h3>
+      <p class="muted">Verbinde deinen Sleeper-Benutzer, wähle eine Liga und vergleiche deine aktuelle Aufstellung mit unserem Vorschlag.</p>
+    </section>
+
+    <section id="errorBox" class="notice error hidden" role="alert"></section>
+    <section id="successBox" class="notice success hidden" role="status"></section>
+
+    <details class="panel help">
+      <summary>Was kann Version 1.0 – und was noch nicht?</summary>
+      <ul>
+        <li>Öffentliche NFL-Ligen und Roster über Sleeper laden.</li>
+        <li>Starter, Bank, IR und Liga-Aufstellungsplätze anzeigen.</li>
+        <li>Einen regelbasierten Vorschlag mit verfügbaren Spielerdaten berechnen.</li>
+        <li>Änderungen und manuelle Übernahme anzeigen.</li>
+        <li><b>Noch nicht enthalten:</b> Live-Projektionen, News-Feed, Push-Benachrichtigungen und automatisches Schreiben in Sleeper.</li>
+      </ul>
+    </details>
+  </main>
+
+  <footer>Made for Azog87 · Datenquelle: Sleeper API · V1.0</footer>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.warn));
+    }
+  </script>
+</body>
+</html>
